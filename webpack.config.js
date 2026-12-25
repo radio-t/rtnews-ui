@@ -31,6 +31,12 @@ const babelLoader = {
 	},
 };
 
+const cssLoader = {
+	loader: "css-loader",
+	// mini-css-extract-plugin 0.5 reads only commonjs exports
+	options: { esModule: false },
+};
+
 module.exports = (a, args) => {
 	const APIROOT = process.env.RTHOST || "https://news.radio-t.com/api/v1";
 
@@ -62,7 +68,7 @@ module.exports = (a, args) => {
 						{
 							loader: MiniCssExtractPlugin.loader,
 						},
-						"css-loader",
+						cssLoader,
 					],
 				},
 				{
@@ -71,8 +77,12 @@ module.exports = (a, args) => {
 						{
 							loader: MiniCssExtractPlugin.loader,
 						},
-						"css-loader",
-						"sass-loader",
+						cssLoader,
+						{
+							loader: "sass-loader",
+							// a BOM from sass lands mid-file in the extracted css and breaks the :root rule
+							options: { sassOptions: { charset: false } },
+						},
 					],
 				},
 				{
