@@ -42,9 +42,9 @@ export default class Select extends PureComponent<Props, State> {
 						expanded: false,
 					})
 				}
-				onKeyPress={e => {
+				onKeyDown={e => {
 					switch (e.keyCode) {
-						//arrow down
+						// arrow up
 						case 38:
 							e.preventDefault();
 							this.setState(state => ({
@@ -53,7 +53,7 @@ export default class Select extends PureComponent<Props, State> {
 									this.props.items.length,
 							}));
 							break;
-						//arrow up
+						// arrow down
 						case 40:
 							e.preventDefault();
 							this.setState(state => ({
