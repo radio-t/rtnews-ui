@@ -104,6 +104,8 @@ module.exports = (a, args) => {
 				template: "./index.html",
 				filename: "index.html",
 				hash: true,
+				// html-webpack-plugin 4 minifies the page in production by default
+				minify: false,
 				APIROOT,
 			}),
 			new MiniCssExtractPlugin({
