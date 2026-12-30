@@ -34,7 +34,6 @@
 		"enzyme": "^3.9.0",
 		"enzyme-adapter-preact": "^0.2.0",
 		"file-loader": "^3.0.1",
-		"html-loader": "^0.5.5",
 		"html-webpack-plugin": "^4.5.2",
 		"intersection-observer": "^0.5.1",
 		"jest": "^24.7.1",
